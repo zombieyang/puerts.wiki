@@ -7,7 +7,7 @@ C++部分如果要修改，就需要对C++代码进行重新编译，将产物�
 
 ### Puerts本身是怎么编译C++ Unity plugin的
 
-Puerts采用`github action`进行自动化构建。因此，很容易就可以在 .github/workflows/build_unity_plugins.yml 中找到编译 plugin 的脚本。
+Puerts采用`github action`进行自动化构建。因此，你可以很容易地在 .github/workflows/build_unity_plugins.yml 中找到编译 plugins 的步骤。
 
 以 macos 为例。你可以在 build_unity_plugins.yml 中找到构建的几大步骤:
 1. 下载v8/quickjs产物
@@ -19,7 +19,7 @@ Puerts采用`github action`进行自动化构建。因此，很容易就可以�
       name: v8_bin
       path: unity/native_src/
 ```
-这个步骤会把另一条 github action workflow `build_v8`的产物下载到`native_src`目录下。后续步骤将会把它们作为puerts的依赖链接进来。
+这个步骤会把另一条 github action workflow `build_v8` 的产物下载到`native_src`目录下。后续步骤将会用到它们。
 
 2. 执行构建
 ```
