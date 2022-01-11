@@ -2,7 +2,7 @@ Puerts采用`BSD 3-Clause`协议，允许开发者在自己的游戏或程序中
 
 Puerts Unity的核心源码包含 C# 和 C++ plugin 两部分，其中C#代码是比较好改的。但 C++ 部分如果要修改，就需要对 C++ 代码进行重新编译，再将产物动态库/静态库重新放入 Unity 的 Plugins 目录下。
 
-### Puerts 本身是怎么编译 C++ plugin 的？
+## Puerts 本身是怎么编译 C++ plugin 的？
 
 Puerts采用`github action`进行自动化构建。因此，你可以很容易地在 .github/workflows/build_unity_plugins.yml 中找到编译 C++ plugins 的步骤。
 
@@ -29,7 +29,7 @@ Puerts采用`github action`进行自动化构建。因此，你可以很容易�
 ```
 这个`make_osx.sh`会调用`cmake`启动c++编译，最终在 `unity/native_src` 目录下生成build_osx_v8目录。里面就包含着我们需要的构建产物：puerts.bundle。
 
-### 本地构建
+## 本地构建
 如果要本地构建puerts，你需要先准备好相关的构建编译工具，比如XCode、VisualStudio、CMake等，这部分内容在互联网上很容易能搜到，就不多表述了。
 
 然后，只需要按照上述github action workflow的流程跑一遍即可。
